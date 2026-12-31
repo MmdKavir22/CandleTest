@@ -202,11 +202,11 @@
     },
     "areas": {
       "page": {
-        "mode": "inherit",
+        "mode": "image",
         "color": "#eaf6fa",
         "color2": "#cfe9f3",
         "angle": 160,
-        "image": "",
+        "image": "https://my.uploadkon.ir/d/UttHhgQ5XnoRg97vMcotfWygssi5Wv/Mzc1NDN8cGFkZA.jpg",
         "imageMobile": "",
         "opacity": 1,
         "overlay": 0,
