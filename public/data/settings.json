@@ -165,14 +165,14 @@
   },
   "theme": {
     "colors": {
-      "primary": "#A9D6E5",
-      "secondary": "#D6EFF7",
-      "bg": "#F7FBFD",
-      "accent": "#7FB8CC",
-      "accentInk": "#1F5D73",
-      "text": "#263746",
-      "muted": "#718492",
-      "border": "#E5EFF3"
+      "primary": "#F4C7D3",
+      "secondary": "#FBE3EA",
+      "bg": "#FFF8FA",
+      "accent": "#E39AB0",
+      "accentInk": "#9A3D5C",
+      "text": "#3A2630",
+      "muted": "#8A7480",
+      "border": "#F3E2E8"
     },
     "radius": 16,
     "buttons": "pill",
@@ -194,8 +194,8 @@
     },
     "bg": {
       "mode": "gradient",
-      "color": "#EAF6FA",
-      "color2": "#CFE9F3",
+      "color": "#FFF1F5",
+      "color2": "#F8D9E3",
       "angle": 160,
       "blobs": true,
       "imageBlur": 0
