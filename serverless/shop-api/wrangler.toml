@@ -1,0 +1,16 @@
+name = "candle-shop-api"
+main = "worker.ts"
+compatibility_date = "2024-09-01"
+[vars]
+ALLOWED_ORIGIN = "https://USERNAME.github.io"
+SITE_URL = "https://USERNAME.github.io/REPO"
+BOT_USERNAME = "YourBot"
+ADMIN_IDS = "123456789"
+[[d1_databases]]
+binding = "DB"
+database_name = "candle"
+database_id = "REPLACE"
+[[r2_buckets]]
+binding = "RECEIPTS"
+bucket_name = "candle-receipts"
+# secrets: wrangler secret put BOT_TOKEN / BOT_API_SECRET
