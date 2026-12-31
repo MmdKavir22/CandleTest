@@ -19,7 +19,6 @@ The token stays in the tab's memory/sessionStorage and goes only to `api.github.
 
 ## Notes
 - The repo is public, so all saved data is public. Draft products are hidden from the site but visible in the repo files. Don't store secrets or customer data here.
-- Orders (optional): `serverless/orders-api` is a Cloudflare Worker that stores orders in a **separate private repo**. Enter that repo in the admin login form to see orders.
 
 ## Development
 ```bash
