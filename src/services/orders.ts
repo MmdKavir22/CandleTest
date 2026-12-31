@@ -39,11 +39,11 @@ export async function login(box: HTMLElement, signal: AbortSignal): Promise<stri
 
 let idem = '';
 export async function submitOrder(payload: OrderInput, receipt: File, box: HTMLElement, signal: AbortSignal): Promise<string> {
-  const session = session() || (await login(box, signal));
+  const token = session() || (await login(box, signal));
   idem ||= crypto.randomUUID();
   const body = new FormData();
   body.set('order', JSON.stringify(payload)); body.set('receipt', receipt); body.set('idempotencyKey', idem);
-  const r = await api('/orders', { body, headers: { Authorization: `Bearer ${session}` } });
+  const r = await api('/orders', { body, headers: { Authorization: `Bearer ${token}` } });
   idem = '';
   return r.id;
 }
