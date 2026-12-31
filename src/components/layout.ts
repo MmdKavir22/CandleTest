@@ -7,7 +7,7 @@ import { html, mount, safeLink, $, $$ } from '../utils/dom';
 import { asset, faNum } from '../utils/format';
 
 const NAV: [string, string, string][] = [
-  ['خانه', '#/', ''], ['فروشگاه', '#/shop', 'shop'], ['دسته‌بندی‌ها', '#/categories', 'categories'],
+  ['خانه', '#/', ''], ['فروشگاه', '#/shop', 'shop'], ['دسته‌بندی‌ها', '#/categories', 'categories'], ['حساب من', '#/account', 'account'],
   ['شمع سفارشی', '#/custom', 'custom'], ['درباره ما', '#/about', 'about'], ['تماس', '#/contact', 'contact'],
 ];
 

@@ -9,6 +9,7 @@ import type { Settings } from './shared/types';
 import { html, mount, $ } from './utils/dom';
 import { reveal, watchHeader } from './utils/motion';
 import { asset, money, unitPrice } from './utils/format';
+import { account } from './pages/account';
 import { cartPage } from './pages/cart';
 import { custom } from './pages/custom';
 import { home } from './pages/home';
@@ -17,7 +18,7 @@ import { product } from './pages/product';
 import { shop } from './pages/shop';
 import type { PageFn, Route } from './pages/types';
 
-const ROUTES: Record<string, PageFn> = { '': home, shop, product, cart: cartPage, custom, about, contact, categories: categoriesPage };
+const ROUTES: Record<string, PageFn> = { '': home, shop, product, cart: cartPage, account, custom, about, contact, categories: categoriesPage };
 let ctx: Catalog;
 let ac = new AbortController();
 
