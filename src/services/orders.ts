@@ -11,7 +11,7 @@ export const makeFmt = (cur: string): Fmt => ({ money: (n) => money(n, cur), num
 
 const KEY = 'candle-session';
 export const session = () => { try { return localStorage.getItem(KEY) ?? ''; } catch { return ''; } };
-const write = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* storage blocked */ } };
+const write = (v: string) => { try { localStorage.setItem(KEY, v); if (!v) localStorage.removeItem('candle-name'); } catch { /* storage blocked */ } window.dispatchEvent(new Event('candle-auth')); };
 
 export async function api(path: string, init: RequestInit) {
   let r: Response;
@@ -25,10 +25,16 @@ export async function api(path: string, init: RequestInit) {
 
 export async function login(box: HTMLElement, signal: AbortSignal): Promise<string> {
   const a = await api('/auth/start', {});
-  const link = document.createElement('a');
+  const el = (tag: string, cls: string, text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+  const link = el('a', 'btn primary tg-go', '✈ باز کردن تلگرام') as HTMLAnchorElement;
   link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
-  link.textContent = `برای ورود، اینجا را بزنید و در تلگرام کد ${a.code} را تأیید کنید.`;
-  box.replaceChildren(link); box.hidden = false;
+  const steps = el('ol', 'login-steps');
+  steps.append(...['دکمه زیر را بزنید و در ربات Start را انتخاب کنید.', 'کد ربات را با کد زیر مقایسه و ورود را تأیید کنید.', 'به همین صفحه برگردید.'].map((t) => el('li', '', t)));
+  const card = el('div', 'login-card');
+  const wait = el('p', 'login-wait', 'در انتظار تأیید شما…');
+  wait.setAttribute('role', 'status');
+  card.append(steps, el('strong', 'login-code', String(a.code)), link, wait);
+  box.replaceChildren(card); box.hidden = false;
   for (let i = 0; i < 150 && !signal.aborted; i++) {
     await new Promise((ok) => setTimeout(ok, 2000));
     const f = await api('/auth/finish', { body: JSON.stringify({ token: a.token, verifier: a.verifier }) });

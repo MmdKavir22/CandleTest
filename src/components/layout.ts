@@ -1,3 +1,4 @@
+import { session } from '../services/orders';
 import type { Settings } from '../shared/types';
 import { telegramUrl } from '../services/telegram';
 import { isImageRef } from '../shared/validate';
@@ -7,7 +8,7 @@ import { html, mount, safeLink, $, $$ } from '../utils/dom';
 import { asset, faNum } from '../utils/format';
 
 const NAV: [string, string, string][] = [
-  ['خانه', '#/', ''], ['فروشگاه', '#/shop', 'shop'], ['دسته‌بندی‌ها', '#/categories', 'categories'], ['حساب من', '#/account', 'account'],
+  ['خانه', '#/', ''], ['فروشگاه', '#/shop', 'shop'], ['دسته‌بندی‌ها', '#/categories', 'categories'], 
   ['شمع سفارشی', '#/custom', 'custom'], ['درباره ما', '#/about', 'about'], ['تماس', '#/contact', 'contact'],
 ];
 
@@ -39,14 +40,28 @@ function applyBanner(s: Settings) {
   el.querySelector('button')?.addEventListener('click', () => { el.remove(); try { sessionStorage.setItem(key, '1'); } catch { /* ignore */ } });
   $('#site-header')?.before(el);
 }
+function paintAccount() {
+  const a = $('#account-btn');
+  if (!a) return;
+  const on = !!session();
+  let name = '';
+  try { name = localStorage.getItem('candle-name') ?? ''; } catch { /* storage blocked */ }
+  const label = on ? name || 'حساب من' : 'ورود';
+  a.classList.toggle('on', on);
+  a.setAttribute('aria-label', on ? 'حساب من' : 'ورود با تلگرام');
+  mount(a, html`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.500-6 8-6s7 2 8 6"/></svg><span>${label}</span>`);
+}
+window.addEventListener('candle-auth', paintAccount);
 export function renderLayout(s: Settings) {
   applyTheme(s);
   mount($('#site-header')!, html`<div class="wrap bar">
     <a class="logo" href="#/"><img class="slot-img" style="${slotVars(slotOf(s, 'logo'))}" src="${logoSrc(s)}" alt="" width="34" height="34" />${s.brandName}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="منو">☰</button>
     <nav class="nav" id="nav" aria-label="منوی اصلی" data-open="false">${NAV.map(([t, h, k]) => html`<a href="${h}" data-route="${k}">${t}</a>`)}</nav>
+    <a class="account-btn" id="account-btn" href="#/account" data-route="account"></a>
     <a class="cart-link" href="#/cart" aria-label="سبد خرید">سبد خرید <span class="count" id="cart-count">۰</span></a>
   </div>`);
+  paintAccount();
   applyBanner(s);
   applyStickyCta(s);
   const tg = telegramUrl(s.telegramUsername);

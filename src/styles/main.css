@@ -296,3 +296,22 @@ body { position: relative; }
 .qty button:active { transform: scale(.88); }
 .co input:focus-visible, .co textarea:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); outline: none; transition: box-shadow .2s ease; }
 @media (prefers-reduced-motion: reduce) { .cart-row, .co, .panel.done { animation: none !important; } .cart-row:hover, .btn:active, .qty button:active { transform: none; } }
+
+/* account button and Telegram login */
+.account-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; min-width: 44px; padding: 0 1rem; border-radius: 999px; background: linear-gradient(135deg, var(--accent-ink), #2b86a8); color: #fff; font-weight: 700; text-decoration: none; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; animation: acc-glow 2.4s ease-out 3; }
+.account-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(31, 93, 115, .7); }
+.account-btn svg { transition: transform .2s; }
+.account-btn:hover svg { transform: scale(1.15); }
+.account-btn span { max-width: 8ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.account-btn.on { background: var(--surface); color: var(--accent-ink); border: 2px solid var(--accent); animation: none; }
+@keyframes acc-glow { 0% { outline: 0 solid rgba(43, 134, 168, .6); } 100% { outline: 12px solid rgba(43, 134, 168, 0); } }
+.login-card { display: grid; gap: .8rem; justify-items: center; text-align: center; margin-top: 1rem; animation: card-in .35s ease; }
+.login-steps { text-align: start; margin: 0; padding-inline-start: 1.2rem; }
+.login-code { font-size: 2.2rem; letter-spacing: .4rem; direction: ltr; padding: .2rem 1.4rem; border-radius: var(--r-md); background: var(--secondary); }
+.tg-go { transition: transform .2s; }
+.tg-go:hover { transform: translateY(-2px); }
+.login-wait { display: flex; align-items: center; gap: .5rem; color: var(--muted); margin: 0; }
+.login-wait::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--primary); border-top-color: var(--accent-ink); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 800px) { .site-header .bar { gap: .5rem; } .account-btn { padding: 0; } .account-btn span { display: none; } .site-header .cart-link { padding: 0 .7rem; } }

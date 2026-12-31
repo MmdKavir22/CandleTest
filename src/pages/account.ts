@@ -15,7 +15,7 @@ export const account: PageFn = ({ settings: s }) => ({
   mount(root, signal) {
     const box = $('#acc', root)!;
     const guest = (msg = '') => {
-      mount(box, html`<p>${msg || 'برای دیدن سفارش‌ها با تلگرام وارد شوید.'}</p><button class="btn primary" type="button" id="in">ورود با تلگرام</button><div id="login" hidden></div>`);
+      mount(box, html`<p>${msg || 'برای دیدن سفارش‌ها با تلگرام وارد شوید.'}</p><button class="btn primary tg-go" type="button" id="in">✈ ورود با تلگرام</button><div id="login" hidden></div>`);
       $('#in', box)?.addEventListener('click', (e) => {
         const b = e.target as HTMLButtonElement; b.disabled = true;
         login($('#login', box)!, signal).then(show).catch((x: Error) => { if (!signal.aborted) guest(x.message); });
@@ -26,6 +26,8 @@ export const account: PageFn = ({ settings: s }) => ({
       try {
         const me = (await api('/me', { method: 'GET', headers: { Authorization: `Bearer ${session()}` } })) as Me;
         if (signal.aborted) return;
+        try { localStorage.setItem('candle-name', me.profile.name.split(' ')[0] ?? ''); } catch { /* storage blocked */ }
+        window.dispatchEvent(new Event('candle-auth'));
         mount(box, html`<h2>${me.profile.name}</h2>${me.profile.username ? html`<p dir="ltr">@${me.profile.username}</p>` : ''}
           ${me.orders.length ? me.orders.map((o) => html`<div class="summary-box"><strong dir="ltr">${o.id}</strong> — ${STATUS[o.status] ?? o.status}
             <br>${o.data.items.map((i) => `${i.name} × ${i.qty}`).join('، ')}
