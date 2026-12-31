@@ -165,12 +165,12 @@
   },
   "theme": {
     "colors": {
-      "primary": "#F4C7D3",
-      "secondary": "#FBE3EA",
-      "bg": "#FFF8FA",
-      "accent": "#E39AB0",
-      "accentInk": "#9A3D5C",
-      "text": "#3A2630",
+      "primary": "#f4c7d3",
+      "secondary": "#fbe3ea",
+      "bg": "#fff8fa",
+      "accent": "#e39ab0",
+      "accentInk": "#9a3d5c",
+      "text": "#3a2630",
       "muted": "#8A7480",
       "border": "#F3E2E8"
     },
@@ -180,7 +180,7 @@
     "motionLevel": "normal",
     "glass": {
       "enabled": true,
-      "blur": 14,
+      "blur": 12,
       "opacity": 0.66,
       "border": 0.7,
       "shadow": 0.25,
@@ -194,8 +194,8 @@
     },
     "bg": {
       "mode": "gradient",
-      "color": "#FFF1F5",
-      "color2": "#F8D9E3",
+      "color": "#fff1f5",
+      "color2": "#f8d9e3",
       "angle": 160,
       "blobs": true,
       "imageBlur": 0
@@ -203,8 +203,8 @@
     "areas": {
       "page": {
         "mode": "inherit",
-        "color": "#EAF6FA",
-        "color2": "#CFE9F3",
+        "color": "#eaf6fa",
+        "color2": "#cfe9f3",
         "angle": 160,
         "image": "",
         "imageMobile": "",
@@ -218,8 +218,8 @@
       },
       "header": {
         "mode": "inherit",
-        "color": "#EAF6FA",
-        "color2": "#CFE9F3",
+        "color": "#eaf6fa",
+        "color2": "#cfe9f3",
         "angle": 160,
         "image": "",
         "imageMobile": "",
@@ -233,8 +233,8 @@
       },
       "hero": {
         "mode": "inherit",
-        "color": "#EAF6FA",
-        "color2": "#CFE9F3",
+        "color": "#eaf6fa",
+        "color2": "#cfe9f3",
         "angle": 160,
         "image": "",
         "imageMobile": "",
@@ -248,8 +248,8 @@
       },
       "intro": {
         "mode": "inherit",
-        "color": "#EAF6FA",
-        "color2": "#CFE9F3",
+        "color": "#eaf6fa",
+        "color2": "#cfe9f3",
         "angle": 160,
         "image": "",
         "imageMobile": "",
@@ -263,8 +263,8 @@
       },
       "promo": {
         "mode": "inherit",
-        "color": "#EAF6FA",
-        "color2": "#CFE9F3",
+        "color": "#eaf6fa",
+        "color2": "#cfe9f3",
         "angle": 160,
         "image": "",
         "imageMobile": "",
@@ -278,8 +278,8 @@
       },
       "footer": {
         "mode": "inherit",
-        "color": "#EAF6FA",
-        "color2": "#CFE9F3",
+        "color": "#eaf6fa",
+        "color2": "#cfe9f3",
         "angle": 160,
         "image": "",
         "imageMobile": "",
