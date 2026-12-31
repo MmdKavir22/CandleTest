@@ -1,20 +1,49 @@
-import { DEFAULT_TEMPLATE, type Fmt, type Order, type OrderInput } from '../shared/order';
+import { DEFAULT_TEMPLATE, type Fmt, type OrderInput } from '../shared/order';
 import type { Settings } from '../shared/types';
 import { dateFa, faNum, money } from '../utils/format';
 
-export const ORDERS_API = (import.meta.env.VITE_ORDERS_API_URL ?? '').replace(/\/$/, '');
-/** Saved orders need the intake service; without it the cart keeps its Telegram-only flow. */
-export const ordersEnabled = (s: Settings) => !!ORDERS_API && (s.orders?.enabled ?? true);
+/** آدرس Railway از متغیر ORDERS_API_URL گیت‌هاب خوانده می‌شود. اطلاعات کارت را اینجا بنویسید. */
+export const SHOP_API = (import.meta.env.VITE_ORDERS_API_URL ?? '').replace(/\/$/, '');
+export const PAY_INFO = 'مبلغ را به کارت ………… به نام ………… واریز کنید.';
+
 export const orderTemplate = (s: Settings) => s.orders?.messageTemplate?.trim() || DEFAULT_TEMPLATE;
 export const makeFmt = (cur: string): Fmt => ({ money: (n) => money(n, cur), num: faNum, date: dateFa });
 
-export async function submitOrder(payload: OrderInput): Promise<Order> {
+const KEY = 'candle-session';
+const read = () => { try { return localStorage.getItem(KEY) ?? ''; } catch { return ''; } };
+const write = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* storage blocked */ } };
+
+async function call(path: string, init: RequestInit) {
   let r: Response;
-  try {
-    r = await fetch(`${ORDERS_API}/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-  } catch { throw new Error('اتصال به سرور برقرار نشد. اینترنت را بررسی کنید یا از ارسال مستقیم در تلگرام استفاده کنید.'); }
-  const b = (await r.json().catch(() => ({}))) as { order?: Order; error?: string; details?: string[] };
-  if (r.ok && b.order) return b.order;
-  if (r.status === 429) throw new Error('تعداد درخواست‌ها زیاد است؛ چند دقیقه بعد دوباره تلاش کنید.');
-  throw new Error([b.error ?? 'ثبت سفارش انجام نشد.', ...(b.details ?? [])].join(' — '));
+  try { r = await fetch(SHOP_API + path, { method: 'POST', ...init }); }
+  catch { throw new Error('اتصال به سرور برقرار نشد.'); }
+  if (r.status === 401) write('');
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(b.error ?? 'خطای سرور.');
+  return b;
+}
+
+async function login(box: HTMLElement, signal: AbortSignal): Promise<string> {
+  const a = await call('/auth/start', {});
+  const link = document.createElement('a');
+  link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
+  link.textContent = `برای ورود، اینجا را بزنید و در تلگرام کد ${a.code} را تأیید کنید.`;
+  box.replaceChildren(link); box.hidden = false;
+  for (let i = 0; i < 150 && !signal.aborted; i++) {
+    await new Promise((ok) => setTimeout(ok, 2000));
+    const f = await call('/auth/finish', { body: JSON.stringify({ token: a.token, verifier: a.verifier }) });
+    if (f.session) { box.hidden = true; write(f.session); return f.session; }
+  }
+  throw new Error('ورود انجام نشد؛ دوباره «ثبت سفارش» را بزنید.');
+}
+
+let idem = '';
+export async function submitOrder(payload: OrderInput, receipt: File, box: HTMLElement, signal: AbortSignal): Promise<string> {
+  const session = read() || (await login(box, signal));
+  idem ||= crypto.randomUUID();
+  const body = new FormData();
+  body.set('order', JSON.stringify(payload)); body.set('receipt', receipt); body.set('idempotencyKey', idem);
+  const r = await call('/orders', { body, headers: { Authorization: `Bearer ${session}` } });
+  idem = '';
+  return r.id;
 }
